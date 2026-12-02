@@ -1,5 +1,6 @@
 {:paths ["src/clojure" "target/classes" "resources"]
- :deps {org.yaml/snakeyaml {:mvn/version "2.7"}
+ :deps {org.clojure/clojure {:mvn/version "1.10.3"}
+        org.yaml/snakeyaml {:mvn/version "2.7"}
         org.flatland/ordered {:mvn/version "1.15.12"}}
  :deps/prep-lib {:alias :build
                  :fn compile-java
@@ -7,7 +8,7 @@
  :aliases
  {;; we use babashka/neil for project attributes
   ;; publish workflow references these values (and automatically bumps patch)
-  :neil {:project {:version "1.0.30"
+  :neil {:project {:version "1.1.30"
                    :name clj-commons/clj-yaml}}
   ;;
   ;; Clojure versions we support (discovered by scripts by their clojure- prefix)
@@ -15,8 +16,6 @@
   ;; native tests will target current prod (last non-pre by natural sort) and pre (if any)
   ;; See script/helper/clojure_versions.clj
   ;;
-  :clojure-1.8 {:override-deps {org.clojure/clojure {:mvn/version "1.8.0"}}}
-  :clojure-1.9 {:override-deps {org.clojure/clojure {:mvn/version "1.9.0"}}}
   :clojure-1.10 {:override-deps {org.clojure/clojure {:mvn/version "1.10.3"}}}
   :clojure-1.11 {:override-deps {org.clojure/clojure {:mvn/version "1.11.4"}}}
   :clojure-1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.6"}}}

@@ -32,18 +32,14 @@
 (defn compile-java [_]
   (let [{:keys [version major]} (jdk-version)]
     (println "compile-java with java version" version)
-    (when (< major 8)
-      (throw (ex-info "jdk version must be at least 8" {})))
-    (let [javac-opts ["-Xlint:-options" "-Werror"]]
+    (when (< major 11)
+      (throw (ex-info "jdk version must be at least 11" {})))
+    (let [javac-opts ["-Xlint:-options" "-Werror" "--release" "11"]]
       (b/javac (cond-> {:src-dirs ["src/java"]
                         :class-dir class-dir
                         :basis basis
                         ;; don't need -source and -target because by default we are compiling with jdk8
-                        :javac-opts javac-opts}
-                 (> major 8)
-                 ;; --release replaces -source and -target opts for > jdk8
-                 (update :javac-opts #(conj % "--release" "8")))))))
-
+                        :javac-opts javac-opts})))))
 
 (defn compile-clj-for-native-test
   "We compile our tests against our local jar."
