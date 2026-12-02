@@ -18,7 +18,7 @@
   ;;
   :clojure-1.10 {:override-deps {org.clojure/clojure {:mvn/version "1.10.3"}}}
   :clojure-1.11 {:override-deps {org.clojure/clojure {:mvn/version "1.11.4"}}}
-  :clojure-1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.6"}}}
+  :clojure-1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.8"}}}
   :clojure-pre-1.13 {:override-deps {org.clojure/clojure {:mvn/version "1.13.0-alpha11"}}}
 
   :test {:extra-paths ["test"]
@@ -27,7 +27,7 @@
          :main-opts ["-m" "cognitect.test-runner"]
          :exec-fn cognitect.test-runner.api/test}
   :native-test
-  {:override-deps {org.clojure/clojure {:mvn/version "1.12.5"}}
+  {:override-deps {org.clojure/clojure {:mvn/version "1.12.8"}}
    :replace-paths ["target/native-test-classes"]
    :extra-deps {com.github.clj-easy/graal-build-time {:mvn/version "1.0.6"}}}
   :build
@@ -38,7 +38,7 @@
    :ns-default build}
   ;; for consistent linting we use a specific version of clj-kondo through the jvm
   :clj-kondo {:extra-deps {clj-kondo/clj-kondo {:mvn/version "2026.10.26"}}
-              :override-deps {org.clojure/clojure {:mvn/version "1.12.5"}}
+              :override-deps {org.clojure/clojure {:mvn/version "1.12.8"}}
               :main-opts ["-m" "clj-kondo.main"]}
   :eastwood {:extra-deps {jonase/eastwood {:mvn/version "1.4.3"}}
              :main-opts ["-m" "eastwood.lint" {:source-paths ["src/clojure"]
