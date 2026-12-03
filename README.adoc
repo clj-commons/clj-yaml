@@ -35,6 +35,7 @@ A huge thank you to https://github.com/clj-commons/clj-yaml/graphs/contributors[
 * https://github.com/lread[@lread]
 
 == License
-(c) Lance Bradley - Licensed under the same terms as Clojure itself.
+Copyright © 2010-2026 Lance Bradley, portions © 2010-2026 Owain Lewis, additional contributions © 2020-2026 Michiel Borkent and Lee Read.
+
+Licensed under the same terms as Clojure itself.
 See link:LICENSE[LICENSE] file for details.
-Portions (c) Owain Lewis as marked.
