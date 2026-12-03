@@ -274,6 +274,27 @@ todo:
     responsible: {name: Rita}
 ----
 
+==== Quoting Strings
+
+Use `:string-style` in `:dumper-options` to select `:single-quoted` or `:double-quoted` for single-line strings.
+This includes string keys.
+Literal blocks keep their existing style.
+
+[source,clojure]
+----
+(yaml/generate-string {:name "hello" :count 7}
+                      :dumper-options {:flow-style :block
+                                       :string-style :double-quoted})
+----
+
+[source,yaml]
+----
+"name": "hello"
+"count": 7
+----
+
+The default lets SnakeYAML select a scalar style.
+
 ==== Controlling Indentation
 
 Use `:indent` to control block indentation, to override the default block indent of `2` with `4`:

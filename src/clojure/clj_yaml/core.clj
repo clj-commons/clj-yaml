@@ -28,12 +28,12 @@
   currently via `org.flatland/ordered` lib."
   (:require [flatland.ordered.map :refer (ordered-map)]
             [flatland.ordered.set :refer (ordered-set)])
-  (:import (org.yaml.snakeyaml Yaml DumperOptions DumperOptions$FlowStyle LoaderOptions)
+  (:import (org.yaml.snakeyaml Yaml DumperOptions DumperOptions$FlowStyle DumperOptions$ScalarStyle LoaderOptions)
            (org.yaml.snakeyaml.constructor Constructor SafeConstructor BaseConstructor)
            (org.yaml.snakeyaml.inspector TagInspector)
            (org.yaml.snakeyaml.representer Representer)
            (org.yaml.snakeyaml.error Mark)
-           (clj_yaml MarkedConstructor UnknownTagsConstructor)
+           (clj_yaml MarkedConstructor StringStyleRepresenter UnknownTagsConstructor)
            (java.util LinkedHashMap)
            (clj_yaml MarkedConstructor)
            (java.util LinkedHashMap)
@@ -48,6 +48,10 @@
   {:auto DumperOptions$FlowStyle/AUTO
    :block DumperOptions$FlowStyle/BLOCK
    :flow DumperOptions$FlowStyle/FLOW})
+
+(def ^:private string-styles
+  {:single-quoted DumperOptions$ScalarStyle/SINGLE_QUOTED
+   :double-quoted DumperOptions$ScalarStyle/DOUBLE_QUOTED})
 
 (defn default-dumper-options
   "⚙️ low level, please consider higher level [[clj-yaml.core]] API first
@@ -65,7 +69,8 @@
   "⚙️ low level, please consider higher level [[clj-yaml.core]] API first
 
   Returns internal SnakeYAML dumper options.
-  See [[generate-string]] for description of options."
+  See [[generate-string]] for description of options.
+  `:string-style` is handled by the representer in [[make-yaml]]."
   ^DumperOptions [{:keys [flow-style indent indicator-indent indent-with-indicator]}]
   (let [dumper (default-dumper-options)]
     (when flow-style
@@ -137,8 +142,15 @@
           ;; TODO: unsafe marked constructor
           :else (SafeConstructor. loader))
 
-        dumper-opts (make-dumper-options dumper-options)]
-    (Yaml. constructor (Representer. dumper-opts) dumper-opts loader)))
+        dumper-opts (make-dumper-options dumper-options)
+        ^Representer representer
+        (if-some [string-style (:string-style dumper-options)]
+          (StringStyleRepresenter. dumper-opts
+                                   (or (get string-styles string-style)
+                                       (throw (ex-info "Unknown string style"
+                                                       {:string-style string-style}))))
+          (Representer. dumper-opts))]
+    (Yaml. constructor representer dumper-opts loader)))
 
 (defrecord Marked
   [start end unmark])
@@ -262,6 +274,9 @@
       - `:block` - indented syntax
       - `:flow` - collapsed syntax
       - default: `:auto`
+    - `:string-style` can be `:single-quoted` or `:double-quoted`.
+      It quotes single-line YAML strings, including string keys, and preserves literal blocks.
+      Unspecified, SnakeYAML chooses the scalar style as usual.
     - `:indent` - spaces to block indent
       - default: `2`
     - `:indicator-indent` - spaces to indent `-` indicator
