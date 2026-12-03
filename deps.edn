@@ -1,7 +1,7 @@
 {:paths ["src/clojure" "target/classes" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.10.3"}
         org.yaml/snakeyaml {:mvn/version "2.7"}
-        org.flatland/ordered {:mvn/version "1.15.12"}}
+        org.flatland/ordered {:mvn/version "1.16.13"}}
  :deps/prep-lib {:alias :build
                  :fn compile-java
                  :ensure "target/classes"}
