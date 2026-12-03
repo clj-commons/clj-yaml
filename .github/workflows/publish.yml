@@ -20,7 +20,7 @@ jobs:
     - name: Setup
       uses: ./.github/actions/shared-setup
       with:
-        jdk: '8'
+        jdk: '11'
 
     - name: Deploy to clojars
       env:

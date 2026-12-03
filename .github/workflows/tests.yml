@@ -33,7 +33,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/shared-setup
         with:
-          jdk: '25'
+          jdk: '27'
 
       - name: Lint
         run: bb lint-eastwood
@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [{name: 'windows', shell: 'pwsh'}, {name: 'ubuntu', shell: 'bash'}]
-        jdk: ['8', '11', '17', '21', '25', '27']
+        jdk: ['11', '17', '21', '25', '27']
 
     name: ${{matrix.os.name}} jdk ${{ matrix.jdk }}
 

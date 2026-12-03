@@ -13,7 +13,14 @@ Clj-yaml makes use of SnakeYAML, please also refer to the https://codeberg.org/s
 // - unreleased section empty
 // - optional attribute is not [breaking] or [minor breaking]
 //   (adjust these in publish.clj as you see fit)
-== Unreleased
+== Unreleased [minor breaking]
+
+* Minor Breaking
+** Minimum supported version of Clojure now v1.10.3
+** Minimum supported JDK now v11 
+* Bump `org.flatland/ordered` to version `1.16.13`
+(https://github.com/clj-commons/clj-yaml/pull/187[#187])
+(https://github.com/lread[@lread])
 
 == v1.0.30 - 2026-09-09 [[v1.0.30]]
 
