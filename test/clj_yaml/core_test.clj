@@ -425,6 +425,31 @@ lol: yolo")
                               :indent-with-indicator true
                               :flow-style :block})))))
 
+(deftest string-style-test
+  (testing "Can emit single-line YAML strings with double quotes"
+    (let [data (array-map :name "hello" :count 7 :enabled true :missing nil
+                          :note "one\ntwo\n")
+          output (generate-string data :dumper-options {:flow-style :block
+                                                        :string-style :double-quoted})]
+      (is (= (str "\"name\": \"hello\"\n"
+                  "\"count\": 7\n"
+                  "\"enabled\": true\n"
+                  "\"missing\": null\n"
+                  "\"note\": |\n"
+                  "  one\n"
+                  "  two\n")
+             output))
+      (is (= data (parse-string output)))))
+  (testing "Single quotes work in flow collections and escape apostrophes"
+    (let [data ["O'Brien" "007" "true" 7 true nil]
+          output (generate-string data :dumper-options {:flow-style :flow
+                                                        :string-style :single-quoted})]
+      (is (= "['O''Brien', '007', 'true', 7, true, null]\n" output))
+      (is (= data (vec (parse-string output))))))
+  (testing "Fails early on unknown string styles"
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"Unknown string style"
+                          (generate-string "hello" :dumper-options {:string-style :literal})))))
+
 (def yaml-with-unknown-tags "---
 scalar: !CustomScalar some-scalar
 mapping: !CustomMapping
