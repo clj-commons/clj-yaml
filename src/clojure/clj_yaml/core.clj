@@ -334,11 +334,16 @@
   ;; From https://github.com/metosin/muuntaja/pull/94/files
   "Dump Clojure `data` structure as YAML to `writer`.
 
+  With `:dump-all true`, each item in `data` is written as a separate YAML
+  document. By default, `data` is written as one document.
+
   See [[generate-string]] for `& opts`"
   [writer data & opts]
-  (.dump ^Yaml (apply make-yaml opts)
-         (encode data)
-         writer))
+  (let [{:keys [dump-all]} opts
+        ^Yaml yaml (apply make-yaml opts)]
+    (if dump-all
+      (.dumpAll yaml (.iterator ^Iterable (map encode data)) writer)
+      (.dump yaml (encode data) writer))))
 
 (defn parse-stream
   "Returns Clojure data structures for stream of YAML read from `reader`.

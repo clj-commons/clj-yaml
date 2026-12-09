@@ -225,6 +225,29 @@ SnakeYAML implementation (that clj-yaml uses for low-level encoding and decoding
 
 === Generating YAML
 
+==== Multiple Documents
+
+By default, `generate-stream` writes one document, even when the input is a sequence.
+Use `:dump-all true` to write each element of a sequence as a separate document.
+
+[source,clojure]
+----
+(let [writer (java.io.StringWriter.)]
+  (yaml/generate-stream writer [{:name "first"} {:name "second"}]
+                        :dump-all true
+                        :dumper-options {:flow-style :block})
+  (str writer))
+----
+
+[source,yaml]
+----
+name: first
+---
+name: second
+----
+
+Read all documents back with `parse-string` or `parse-stream` and `:load-all true`.
+
 ==== Dumper Options [[dumper-options]]
 Different flow styles (`:auto`, `:block`, `:flow`) allow customization of how YAML is rendered.
 

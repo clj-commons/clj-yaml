@@ -8,7 +8,7 @@
    [clojure.test :refer (deftest testing is)]
    [flatland.ordered.map :refer [ordered-map]])
   (:import
-   (java.io ByteArrayInputStream ByteArrayOutputStream OutputStreamWriter)
+   (java.io ByteArrayInputStream ByteArrayOutputStream OutputStreamWriter StringWriter)
    java.nio.charset.StandardCharsets
    [java.util Date]
    [org.yaml.snakeyaml.composer ComposerException]
@@ -370,6 +370,29 @@ lol: yolo")
     (is (= [(ordered-map {:foo true}) (ordered-map {:bar false})]
            (parse-stream (->stream multi-doc-yaml) :load-all true))))
   )
+
+(deftest dump-all-test
+  (let [documents [{:foo true} {:bar false}]
+        dump-documents (fn [data & opts]
+                         (let [writer (StringWriter.)]
+                           (apply generate-stream writer data opts)
+                           (str writer)))]
+    (testing "A collection is one YAML sequence by default"
+      (is (= [documents]
+             (parse-string (dump-documents documents) :load-all true))))
+    (testing "Each document is written separately with dump-all"
+      (let [output (dump-documents documents :dump-all true
+                                   :dumper-options {:flow-style :flow})]
+        (is (string/includes? output "{foo: true}"))
+        (is (string/includes? output "{bar: false}"))
+        (is (= documents (parse-string output :load-all true)))
+        (is (= documents (parse-stream (->stream output) :load-all true)))))
+    (testing "An empty collection writes no documents"
+      (is (= "" (dump-documents [] :dump-all true))))
+    (testing "A null document is retained"
+      (is (= [nil {:foo true}]
+             (parse-string (dump-documents [nil {:foo true}] :dump-all true)
+                           :load-all true))))))
 
 (def indent-yaml "todo:
   issues:
